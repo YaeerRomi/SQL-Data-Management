@@ -1,0 +1,125 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+--------------
+SELECT * FROM customer
+--------------
+
++-------+-----------+------------+-------------+-------------+---------+
+| cusID | firstname | lastname   | city        | phonenumber | agentID |
++-------+-----------+------------+-------------+-------------+---------+
+| 10    | Barney    | Rubble     | Bedrock     | 5197771234  | 11      |
+| 12    | Monty     | Burns      | Springfield | 5197890000  | 99      |
+| 13    | Wonder    | Women      | Kypto       | 4168881234  | 33      |
+| 14    | Peter     | Griffens   | Providence  | 9059874567  | 99      |
+| 15    | Fred      | Flintstone | Bedrock     | 5187772345  | 11      |
+| 21    | Homer     | Simpson    | Springfield | 9056868956  | 99      |
+| 31    | Sideshow  | Bob        | Springfield | 5196865555  | 66      |
++-------+-----------+------------+-------------+-------------+---------+
+7 rows in set (0.00 sec)
+
+--------------
+UPDATE customer
+SET firstname = 'Wonder',
+    lastname = 'Women'
+WHERE firstname = "Super" AND  lastname = "Man"
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+--------------
+SELECT * FROM purchases
+--------------
+
++-------+--------+----------+
+| cusID | prodID | quantity |
++-------+--------+----------+
+| 14    | 66     |       19 |
+| 15    | 66     |        2 |
+| 15    | 78     |        2 |
+| 21    | 12     |       14 |
+| 21    | 66     |       10 |
+| 21    | 99     |       20 |
+| 31    | 12     |        2 |
+| 31    | 66     |        2 |
+| 31    | 78     |        4 |
+| 31    | 99     |        1 |
++-------+--------+----------+
+10 rows in set (0.00 sec)
+
+--------------
+UPDATE purchases AS p
+JOIN customer AS c 
+ON p.cusID = c.cusID
+SET p.quantity = 5
+WHERE c.firstname = 'Sideshow'
+--------------
+
+Query OK, 4 rows affected (0.02 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+--------------
+SELECT * FROM customer
+--------------
+
++-------+-----------+------------+-------------+-------------+---------+
+| cusID | firstname | lastname   | city        | phonenumber | agentID |
++-------+-----------+------------+-------------+-------------+---------+
+| 10    | Barney    | Rubble     | Bedrock     | 5197771234  | 11      |
+| 12    | Monty     | Burns      | Springfield | 5197890000  | 99      |
+| 13    | Wonder    | Women      | Kypto       | 4168881234  | 33      |
+| 14    | Peter     | Griffens   | Providence  | 9059874567  | 99      |
+| 15    | Fred      | Flintstone | Bedrock     | 5187772345  | 11      |
+| 21    | Homer     | Simpson    | Springfield | 9056868956  | 99      |
+| 31    | Sideshow  | Bob        | Springfield | 5196865555  | 66      |
++-------+-----------+------------+-------------+-------------+---------+
+7 rows in set (0.00 sec)
+
+--------------
+UPDATE customer AS c
+JOIN agent AS a
+ON c.agentID = a.agentID
+SET c.city = 'Boston'
+WHERE a.firstname = 'Regis'
+--------------
+
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+--------------
+SELECT * FROM customer
+--------------
+
++-------+-----------+------------+-------------+-------------+---------+
+| cusID | firstname | lastname   | city        | phonenumber | agentID |
++-------+-----------+------------+-------------+-------------+---------+
+| 10    | Barney    | Rubble     | Boston      | 5197771234  | 11      |
+| 12    | Monty     | Burns      | Springfield | 5197890000  | 99      |
+| 13    | Wonder    | Women      | Kypto       | 4168881234  | 33      |
+| 14    | Peter     | Griffens   | Providence  | 9059874567  | 99      |
+| 15    | Fred      | Flintstone | Boston      | 5187772345  | 11      |
+| 21    | Homer     | Simpson    | Springfield | 9056868956  | 99      |
+| 31    | Sideshow  | Bob        | Springfield | 5196865555  | 66      |
++-------+-----------+------------+-------------+-------------+---------+
+7 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM purchases
+--------------
+
++-------+--------+----------+
+| cusID | prodID | quantity |
++-------+--------+----------+
+| 14    | 66     |       19 |
+| 15    | 66     |        2 |
+| 15    | 78     |        2 |
+| 21    | 12     |       14 |
+| 21    | 66     |       10 |
+| 21    | 99     |       20 |
+| 31    | 12     |        5 |
+| 31    | 66     |        5 |
+| 31    | 78     |        5 |
+| 31    | 99     |        5 |
++-------+--------+----------+
+10 rows in set (0.00 sec)
+
+Bye
